@@ -15,14 +15,15 @@ public class UserGraphQLController {
         this.userService = userService;
     }
 
-    @QueryMapping
+    @QueryMapping(name = "users")
     public List<User> getUsers() {
         return  userService.getUsers();
 
     }
 
-    @QueryMapping
+    @QueryMapping(name = "user")
     public User getUserById( @Argument int id) {
+        System.out.println("Searching user: " + id);
         return userService.getById(id);
     }
 
