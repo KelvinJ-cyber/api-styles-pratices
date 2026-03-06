@@ -1,0 +1,21 @@
+## This defines the data structure returned by the API.
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    role: String!
+}
+
+## Query operations for fetching data exposed by the GraphQL API also defines read operations..
+type Query {
+    users: [User!]!
+    user(id: ID!): User
+}
+
+## Mutation operations for modifying data (create, update, delete) exposed by the GraphQL API.
+type Mutation {
+    createUser(name: String!, email: String!): User!
+    updateUser(id: ID!, name: String, email: String): User
+    deleteUser(id: ID!): User!
+}
+
